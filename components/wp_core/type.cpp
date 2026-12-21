@@ -45,7 +45,7 @@ SimpleVariant GetValueByType(const std::uint16_t value, const Type type) {
             }
         }
         case Type::et_zeit:
-            sprintf(buffer, "%2.2d:%2.2d", ((value >> 8U) & 0xff), (value & 0xff));
+            sprintf(buffer, "%2.2d:%2.2d", (value & 0xff), ((value >> 8U) & 0xff));  // low byte = hour
             return std::string(buffer);
         case Type::et_datum:
             sprintf(buffer, "%2.2d.%2.2d.", ((value >> 8U) & 0xff), (value & 0xff));
@@ -182,7 +182,7 @@ std::optional<uint16_t> GetRawByType(const SimpleVariant& value, Type type) {
             if (sscanf(s.c_str(), "%d:%d", &hour, &minute) != 2) {
                 return std::nullopt;
             }
-            return static_cast<uint16_t>(((hour & 0xFF) << 8U) | (minute & 0xFF));
+            return static_cast<uint16_t>(((minute & 0xFF) << 8U) | (hour & 0xFF));
         }
 
         case Type::et_datum: {
