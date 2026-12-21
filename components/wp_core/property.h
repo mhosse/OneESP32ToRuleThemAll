@@ -652,6 +652,10 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(MULTIFUNKTION_ISTTEMP, 0x0051, Type::et_dec_val);
     PROPERTY(HZK_PUMPE, 0x0053);
 
+    // TEST: listen only, never request or write this one (the Elster table lists it as a
+    // write-only reset command).
+    PROPERTY(SYSTEM_RESET, 0x00fb);
+
     // GERAETE_ID: also broadcast unsolicited (Heizmodul) -- string-valued (major-minor device
     // id), see templates/wp_text_passive.yaml.
     PROPERTY(GERAETE_ID, 0x000b, Type::et_dev_id);

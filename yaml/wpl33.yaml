@@ -146,6 +146,9 @@ packages:
   MULTIFUNKTION_ISTTEMP:       !include { file: templates/wp_temperature.yaml, vars: { property: "MULTIFUNKTION_ISTTEMP", update_interval: $interval_medium, target: "Kessel" }}
   HZK_PUMPE:                   !include { file: templates/wp_generic.yaml, vars: { property: "HZK_PUMPE", update_interval: $interval_medium, target: "Kessel" }}
 
+  # TEST: passive on purpose -- 0x00fb is listed as a write-only reset command, never poll it.
+  SYSTEM_RESET:                !include { file: templates/wp_generic_passive.yaml, vars: { property: "SYSTEM_RESET", target: "Manager" }}
+
   # Broadcast unsolicited by the unit (seen on the bus without us ever requesting them) --
   # passive receive-only, never queried.
   GERAETEKONFIGURATION:        !include { file: templates/wp_generic_passive.yaml, vars: { property: "GERAETEKONFIGURATION", target: "Manager" }}
