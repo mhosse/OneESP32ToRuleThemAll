@@ -644,6 +644,14 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(INITIALISIERUNG, 0x00fe, Type::et_little_endian);
     PROPERTY(BUSKONFIGURATION, 0x00fd);
 
+    // TEST: seen as unmapped on the bus (sender Kessel), names/types taken from the public Elster
+    // table -- not yet confirmed on a WPL33.
+    PROPERTY(UHRZEIT, 0x0009, Type::et_zeit);
+    PROPERTY(DATUM, 0x000a, Type::et_datum);
+    PROPERTY(SAMMLERISTTEMP, 0x000d, Type::et_dec_val);
+    PROPERTY(MULTIFUNKTION_ISTTEMP, 0x0051, Type::et_dec_val);
+    PROPERTY(HZK_PUMPE, 0x0053);
+
     // GERAETE_ID: also broadcast unsolicited (Heizmodul) -- string-valued (major-minor device
     // id), see templates/wp_text_passive.yaml.
     PROPERTY(GERAETE_ID, 0x000b, Type::et_dev_id);

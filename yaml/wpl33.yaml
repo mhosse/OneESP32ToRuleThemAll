@@ -139,6 +139,13 @@ packages:
   LAUFZEIT_2WE:                !include { file: templates/wp_generic.yaml, vars: { property: "LAUFZEIT_2WE", update_interval: "${interval_once_in_a_while}", unit: "h", target: "Manager" }}
   WP_STATUS:                   !include { file: templates/wp_generic.yaml, vars: { property: "WP_STATUS", update_interval: "$interval_medium", target: "Manager" }}
 
+  # TEST: previously unmapped ids, meaning and target node unconfirmed.
+  UHRZEIT:                     !include { file: templates/wp_text.yaml, vars: { property: "UHRZEIT", target: "Kessel", update_interval: $interval_medium, icon: "mdi:clock-outline" }}
+  DATUM:                       !include { file: templates/wp_text.yaml, vars: { property: "DATUM", target: "Kessel", update_interval: $interval_medium, icon: "mdi:calendar" }}
+  SAMMLERISTTEMP:              !include { file: templates/wp_temperature.yaml, vars: { property: "SAMMLERISTTEMP", update_interval: $interval_medium, target: "Kessel" }}
+  MULTIFUNKTION_ISTTEMP:       !include { file: templates/wp_temperature.yaml, vars: { property: "MULTIFUNKTION_ISTTEMP", update_interval: $interval_medium, target: "Kessel" }}
+  HZK_PUMPE:                   !include { file: templates/wp_generic.yaml, vars: { property: "HZK_PUMPE", update_interval: $interval_medium, target: "Kessel" }}
+
   # Broadcast unsolicited by the unit (seen on the bus without us ever requesting them) --
   # passive receive-only, never queried.
   GERAETEKONFIGURATION:        !include { file: templates/wp_generic_passive.yaml, vars: { property: "GERAETEKONFIGURATION", target: "Manager" }}
