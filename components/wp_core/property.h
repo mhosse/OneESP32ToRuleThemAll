@@ -648,8 +648,6 @@ struct Property : public oe32trta::detail::Property {
     // table -- not yet confirmed on a WPL33.
     PROPERTY(UHRZEIT, 0x0009, Type::et_zeit);
     PROPERTY(DATUM, 0x000a, Type::et_datum);
-    PROPERTY(SAMMLERISTTEMP, 0x000d, Type::et_dec_val);
-    PROPERTY(MULTIFUNKTION_ISTTEMP, 0x0051, Type::et_dec_val);
     PROPERTY(HZK_PUMPE, 0x0053);
 
     // TEST: listen only, never request or write this one (the Elster table lists it as a

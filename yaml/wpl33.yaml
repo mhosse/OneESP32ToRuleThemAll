@@ -142,8 +142,6 @@ packages:
   # TEST: previously unmapped ids, meaning and target node unconfirmed.
   UHRZEIT:                     !include { file: templates/wp_text.yaml, vars: { property: "UHRZEIT", target: "Kessel", update_interval: $interval_medium, icon: "mdi:clock-outline" }}
   DATUM:                       !include { file: templates/wp_text.yaml, vars: { property: "DATUM", target: "Kessel", update_interval: $interval_medium, icon: "mdi:calendar" }}
-  SAMMLERISTTEMP:              !include { file: templates/wp_temperature.yaml, vars: { property: "SAMMLERISTTEMP", update_interval: $interval_medium, target: "Kessel" }}
-  MULTIFUNKTION_ISTTEMP:       !include { file: templates/wp_temperature.yaml, vars: { property: "MULTIFUNKTION_ISTTEMP", update_interval: $interval_medium, target: "Kessel" }}
   HZK_PUMPE:                   !include { file: templates/wp_generic.yaml, vars: { property: "HZK_PUMPE", update_interval: $interval_medium, target: "Kessel" }}
 
   # TEST: passive on purpose -- 0x00fb is listed as a write-only reset command, never poll it.
