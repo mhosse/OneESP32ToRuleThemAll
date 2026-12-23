@@ -648,7 +648,7 @@ struct Property : public oe32trta::detail::Property {
     // table -- not yet confirmed on a WPL33.
     PROPERTY(UHRZEIT, 0x0009, Type::et_zeit);
     PROPERTY(DATUM, 0x000a, Type::et_datum);
-    PROPERTY(HZK_PUMPE, 0x0053);
+    PROPERTY(WW_LADEPUMPE, 0x0053, Type::et_little_bool);
 
     // TEST: listen only, never request or write this one (the Elster table lists it as a
     // write-only reset command).
