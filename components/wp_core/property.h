@@ -650,6 +650,11 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(DATUM, 0x000a, Type::et_datum);
     PROPERTY(WW_LADEPUMPE, 0x0053, Type::et_little_bool);
 
+    // TEST: sent by the Kessel now and then, but without usable values on a WPL33 (-40.0 / 0.0).
+    // Known here only so they do not show up as unmapped -- no entity, never requested.
+    PROPERTY(SAMMLERISTTEMP, 0x000d, Type::et_dec_val);
+    PROPERTY(MULTIFUNKTION_ISTTEMP, 0x0051, Type::et_dec_val);
+
     // TEST: listen only, never request or write this one (the Elster table lists it as a
     // write-only reset command).
     PROPERTY(SYSTEM_RESET, 0x00fb);
