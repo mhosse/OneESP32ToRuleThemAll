@@ -173,4 +173,5 @@ packages:
   # heat generator ("2. Waermeerzeuger") so the WAERMEERTRAG_2WE_* energy sensors that used to
   # be listed here were removed outright (not just commented) -- see property.h.
   # VERDICHTER_RAW:                       !include { file: templates/wp_generic.yaml, vars: { property: "VERDICHTER", target: "Manager", accuracy_decimals: "1" }}
-  # WAERMEPUMPEN_STATUS_RAW:              !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEPUMPEN_STATUS", target: "Manager" }}
+  # TEST: shows whether the manager answers the STOERUNG poll at all (interval above).
+  WAERMEPUMPEN_STATUS_RAW:     !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEPUMPEN_STATUS", name_suffix: "_RAW", target: "Manager" }}
