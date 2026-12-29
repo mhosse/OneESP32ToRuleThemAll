@@ -601,9 +601,14 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(MAX_HYSTERESE, 0x0023, Type::et_little_endian);
     PROPERTY(ANFAHRENT, 0x005d, Type::et_little_endian);
     PROPERTY(SPEICHER_STATUS, 0x005a, Type::et_little_endian);
+    // SPEICHERBEDARF: mirrors VERDICHTER_STATUS but drops to 0 for a few seconds every now and
+    // then. Known here so it is not listed as unmapped -- no entity.
     PROPERTY(SPEICHERBEDARF, 0x005f, Type::et_little_endian);
-    PROPERTY(SCHALTFKT_IWS, 0x0060);
-    PROPERTY(ABTAUUNGAKTIV, 0x0061, Type::et_little_endian);
+    // ABTAUUNG: raw 0x0100 while defrosting (inferred from evaporator temperature and pumps).
+    PROPERTY(ABTAUUNG, 0x0060, Type::et_little_bool);
+    // VERDICHTER_STATUS: bit 0 = compressor 1, bit 1 = compressor 2 (matches LAUFZEIT_WP1/2).
+    PROPERTY(VERDICHTER_STATUS, 0x0061, Type::et_little_endian);
+    PROPERTY(WW_LADEPUMPE, 0x0053, Type::et_little_bool);
     PROPERTY(WAERMEPUMPEN_STATUS, 0x0062, Type::et_little_endian);
 
     // TEILVORRANG_WW, EVU_SPERRE_AKTIV, WW_ECO: proper bool types -- wired up as binary_sensors

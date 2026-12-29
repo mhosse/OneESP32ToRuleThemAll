@@ -12,13 +12,24 @@ esphome:
         - lambda: |-
             CallbackHandler::instance().addCallback(std::make_pair(CanNode::Manager,Property::kWAERMEPUMPEN_STATUS),[](const SimpleVariant& value){
               const std::bitset<9U> status_bits{static_cast<std::uint16_t>(value)};
-              id(VERDICHTER).publish_state(status_bits.test(0U));
               id(STOERUNG).publish_state(status_bits.test(4U));
+            });
+            CallbackHandler::instance().addCallback(std::make_pair(CanNode::Heizmodul,Property::kVERDICHTER_STATUS),[](const SimpleVariant& value){
+              const std::bitset<2U> compressor_bits{static_cast<std::uint16_t>(value)};
+              id(VERDICHTER_1).publish_state(compressor_bits.test(0U));
+              id(VERDICHTER_2).publish_state(compressor_bits.test(1U));
             });
     - priority: -100
       then:
         - lambda: |-
             queueRequest(CanNode::Manager, Property::kWAERMEPUMPEN_STATUS);
+
+# The manager does not broadcast WAERMEPUMPEN_STATUS, so STOERUNG has to be polled.
+interval:
+  - interval: $interval_medium
+    then:
+      - lambda: |-
+          queueRequest(CanNode::Manager, Property::kWAERMEPUMPEN_STATUS);
 
 #########################################
 #                                       #
@@ -93,7 +104,8 @@ packages:
   # WPL33 reads/writes its datetime on the Manager CAN node, not Kessel like the rest of the family.
   HEATPUMP_DATETIME:           !include { file: templates/wp_datetime.yaml, vars: { target: "Manager" } }
 
-  VERDICHTER:                  !include { file: templates/wp_binary.yaml, vars: { name: "VERDICHTER" }}
+  VERDICHTER_1:                !include { file: templates/wp_binary.yaml, vars: { name: "VERDICHTER_1" }}
+  VERDICHTER_2:                !include { file: templates/wp_binary.yaml, vars: { name: "VERDICHTER_2" }}
   STOERUNG:                    !include { file: templates/wp_binary.yaml, vars: { name: "STOERUNG" }}
 
   # WPL33 uses different Betriebsart strings than the rest of the WPL family (see
@@ -122,13 +134,13 @@ packages:
 
   TEILVORRANG_WW:              !include { file: templates/wp_binary_property.yaml, vars: { property: "TEILVORRANG_WW", update_interval: $interval_medium, target: "Manager" }}
   EVU_SPERRE_AKTIV:            !include { file: templates/wp_binary_property.yaml, vars: { property: "EVU_SPERRE_AKTIV", target: "Manager" }}
-  SPEICHERBEDARF:              !include { file: templates/wp_generic.yaml, vars: { property: "SPEICHERBEDARF", target: "Manager" }}
   ANFAHRENT:                   !include { file: templates/wp_generic.yaml, vars: { property: "ANFAHRENT", target: "Manager", update_interval: $interval_medium }}
   MAX_HYSTERESE:               !include { file: templates/wp_generic.yaml, vars: { property: "MAX_HYSTERESE", target: "Kessel", accuracy_decimals: "0" }}
   # BETRIEBS_STATUS: never returns real data on this unit -- confirmed via logs, always 32768.
   SPEICHER_STATUS:             !include { file: templates/wp_generic.yaml, vars: { property: "SPEICHER_STATUS", update_interval: $interval_medium, target: "Heizmodul" }}
-  ABTAUUNGAKTIV:               !include { file: templates/wp_generic.yaml, vars: { property: "ABTAUUNGAKTIV", target: "Heizmodul", update_interval: $interval_medium }}
-  SCHALTFKT_IWS:               !include { file: templates/wp_generic.yaml, vars: { property: "SCHALTFKT_IWS", target: "Heizmodul" }}
+  VERDICHTER_STATUS:           !include { file: templates/wp_generic.yaml, vars: { property: "VERDICHTER_STATUS", target: "Heizmodul", update_interval: $interval_medium }}
+  ABTAUUNG:                    !include { file: templates/wp_binary_property.yaml, vars: { property: "ABTAUUNG", target: "Heizmodul", update_interval: $interval_medium }}
+  WW_LADEPUMPE:                !include { file: templates/wp_binary_property.yaml, vars: { property: "WW_LADEPUMPE", target: "Kessel", update_interval: $interval_medium }}
   FEHLERMELDUNG:               !include { file: templates/wp_text.yaml, vars: { property: "FEHLERMELDUNG", target: "Manager", icon: "mdi:alert-circle" }}
   FEHLERMELDUNG_HM:            !include { file: templates/wp_text.yaml, vars: { property: "FEHLERMELDUNG", name_suffix: "_HM", target: "Heizmodul", icon: "mdi:alert-circle" }}
   STILLSTANDZEIT:              !include { file: templates/wp_generic.yaml, vars: { property: "STILLSTANDZEIT", update_interval: "${interval_once_in_a_while}", unit: "min", target: "Manager" }}
