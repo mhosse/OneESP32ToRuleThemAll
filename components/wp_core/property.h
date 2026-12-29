@@ -609,6 +609,9 @@ struct Property : public oe32trta::detail::Property {
     // VERDICHTER_STATUS: bit 0 = compressor 1, bit 1 = compressor 2 (matches LAUFZEIT_WP1/2).
     PROPERTY(VERDICHTER_STATUS, 0x0061, Type::et_little_endian);
     PROPERTY(WW_LADEPUMPE, 0x0053, Type::et_little_bool);
+    // TEST: heating curve probe, unconfirmed on this unit.
+    PROPERTY(RAUMEINFLUSS, 0x010f, Type::et_little_endian);
+    PROPERTY(STEIGUNG_HEIZKURVE, 0x4f2b, Type::et_dec_val);
     PROPERTY(WAERMEPUMPEN_STATUS, 0x0062, Type::et_little_endian);
 
     // TEILVORRANG_WW, EVU_SPERRE_AKTIV, WW_ECO: proper bool types -- wired up as binary_sensors
