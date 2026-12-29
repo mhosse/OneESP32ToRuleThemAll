@@ -175,3 +175,34 @@ packages:
   # VERDICHTER_RAW:                       !include { file: templates/wp_generic.yaml, vars: { property: "VERDICHTER", target: "Manager", accuracy_decimals: "1" }}
   # TEST: shows whether the manager answers the STOERUNG poll at all (interval above).
   WAERMEPUMPEN_STATUS_RAW:     !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEPUMPEN_STATUS", name_suffix: "_RAW", target: "Manager" }}
+
+  # TEST: heating curve registers probed on every node; keep only those that answer.
+  # STEIGUNG_HK1 = 0x010e, STEIGUNG_HEIZKURVE = 0x4f2b, FUSSPUNKT_HK1 = 0x059e, RAUMEINFLUSS = 0x010f.
+  CURVE_STEIGUNG_HK1_KESSEL: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_KESSEL", target: "Kessel", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HK1_MANAGER: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_MANAGER", target: "Manager", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HK1_HEIZMODUL: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_HEIZMODUL", target: "Heizmodul", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HK1_HK1: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_HK1", target: "HK1", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HK1_HK2: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_HK2", target: "HK2", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HK1_FET: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_FET", target: "FET", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HK1_MFG: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HK1", name_suffix: "_AT_MFG", target: "MFG", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_KESSEL: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_KESSEL", target: "Kessel", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_MANAGER: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_MANAGER", target: "Manager", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_HEIZMODUL: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_HEIZMODUL", target: "Heizmodul", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_HK1: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_HK1", target: "HK1", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_HK2: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_HK2", target: "HK2", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_FET: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_FET", target: "FET", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_STEIGUNG_HEIZKURVE_MFG: !include { file: templates/wp_generic.yaml, vars: { property: "STEIGUNG_HEIZKURVE", name_suffix: "_AT_MFG", target: "MFG", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_KESSEL: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_KESSEL", target: "Kessel", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_MANAGER: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_MANAGER", target: "Manager", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_HEIZMODUL: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_HEIZMODUL", target: "Heizmodul", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_HK1: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_HK1", target: "HK1", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_HK2: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_HK2", target: "HK2", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_FET: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_FET", target: "FET", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_FUSSPUNKT_HK1_MFG: !include { file: templates/wp_generic.yaml, vars: { property: "FUSSPUNKT_HK1", name_suffix: "_AT_MFG", target: "MFG", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_KESSEL: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_KESSEL", target: "Kessel", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_MANAGER: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_MANAGER", target: "Manager", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_HEIZMODUL: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_HEIZMODUL", target: "Heizmodul", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_HK1: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_HK1", target: "HK1", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_HK2: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_HK2", target: "HK2", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_FET: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_FET", target: "FET", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
+  CURVE_RAUMEINFLUSS_MFG: !include { file: templates/wp_generic.yaml, vars: { property: "RAUMEINFLUSS", name_suffix: "_AT_MFG", target: "MFG", accuracy_decimals: "2", update_interval: "$interval_once_in_a_while" }}
